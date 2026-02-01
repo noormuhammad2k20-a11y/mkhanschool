@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student ID Card - Front & Back</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Common ID card size for both front & back */
+        .id-card {
+            width: 340px;
+            height: 215px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #e8e8e8 0%, #d0d0d0 100%);
+        }
+
+        /* Bottom strip common */
+        .bottom-strip {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 8px;
+            background-color: navy;
+            border-radius: 0 0 10px 10px;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .id-card {
+                box-shadow: none;
+            }
+
+            @page {
+                size: landscape;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- FRONT CARD -->
+    <div class="id-card" id="idCardFront">
+        <div class="header"
+            style="background-color:navy; color:white; padding:10px 15px; font-size:15px; font-weight:bold; text-align:left; line-height:1.3;">
+            Government Boys Higher Sec<br>School Dhilyar
+            <div class="university-badge"
+                style="position:absolute; top:0; right:0; width:70px; height:90px; background-color:navy; clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%); display:flex; align-items:center; justify-content:center;">
+                <img src="assets/images/done1.png" alt="School Logo"
+                    style="width:75px; height:75px; object-fit:contain;">
+            </div>
+        </div>
+
+        <div class="card-content" style="display:flex; padding:12px; gap:12px;">
+            <div class="left-section" style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+                <div class="photo"
+                    style="width:90px; height:120px; background-color:#ccc; border-radius:5px; overflow:hidden;">
+                    <img src="assets/images/faces28.jpg" alt="Student Photo"
+                        style="width:100%; height:100%; object-fit:cover;" referrerpolicy="no-referrer">
+                </div>
+            </div>
+
+            <div class="right-section"
+                style="flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:10px;">
+                <div class="info-block" style="display:flex; flex-direction:column; gap:2px;">
+
+                    <!-- ID No Added -->
+                    <div class="info-row" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="info-label"
+                            style="font-size:10px; font-weight:bold; color:navy; text-transform:uppercase;">ID No:</div>
+                        <div class="info-value"
+                            style="font-size:11px; color:#333; border-bottom:1px solid #ccc;  flex:1; margin-left:5px;">
+                            005
+                        </div>
+                    </div>
+
+                    <div class="info-row" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="info-label"
+                            style="font-size:10px; font-weight:bold; color:navy; text-transform:uppercase;">Student
+                            Name:</div>
+                        <div class="info-value"
+                            style="font-size:11px; color:#333; border-bottom:1px solid #ccc;  flex:1; margin-left:5px;">
+                            Noor Muhammad</div>
+                    </div>
+                    <div class="info-row" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="info-label"
+                            style="font-size:10px; font-weight:bold; color:navy; text-transform:uppercase;">Class:</div>
+                        <div class="info-value"
+                            style="font-size:11px; color:#333; border-bottom:1px solid #ccc;  flex:1; margin-left:5px;">
+                            Seven</div>
+                    </div>
+                    <div class="info-row" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="info-label"
+                            style="font-size:10px; font-weight:bold; color:navy; text-transform:uppercase;">Caste:</div>
+                        <div class="info-value"
+                            style="font-size:11px; color:#333; border-bottom:1px solid #ccc;  flex:1; margin-left:5px;">
+                            Hingorjo</div>
+                    </div>
+                    <div class="info-row" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="info-label"
+                            style="font-size:10px; font-weight:bold; color:navy; text-transform:uppercase;">Gender:
+                        </div>
+                        <div class="info-value"
+                            style="font-size:11px; color:#333; border-bottom:1px solid #ccc;  flex:1; margin-left:5px;">
+                            Male</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-strip"></div>
+    </div>
+
+    <!-- BACK CARD -->
+    <div class="id-card" id="idCardBack">
+        <div class="header"
+            style="background-color:navy; color:white; padding:10px 12px; font-size:14px; font-weight:bold; text-align:center; border-radius:5px;">
+            Student Smart Card
+        </div>
+
+        <div class="card-content" style="display:flex; flex-direction:column; padding:10px; gap:8px; margin-top:5px;">
+            <!-- Vertical fields with QR on right -->
+            <div style="display:flex; flex-direction:row; align-items:flex-start; gap:10px;">
+                <div style="flex:1; display:flex; flex-direction:column; gap:5px;">
+                    <div>
+                        <div class="info-label"
+                            style="font-size:10px; font-weight:bold; color:navy; text-transform:uppercase;">Date of
+                            Birth:</div>
+                        <div class="info-value"
+                            style="font-size:10px; color:#333; border-bottom:1px solid #ccc;  flex-grow:1;">
+                            20-11-2000</div>
+                    </div>
+                    <div>
+                        <div class="info-label"
+                            style="font-size:10px; font-weight:bold; color:navy; text-transform:uppercase;">Emergency
+                            Contact:</div>
+                        <div class="info-value"
+                            style="font-size:10px; color:#333; border-bottom:1px solid #ccc;  flex-grow:1;">
+                            +92 300 1234567</div>
+                    </div>
+                    <div>
+                        <div class="info-label"
+                            style="font-size:10px; font-weight:bold; color:navy; text-transform:uppercase;">Address:
+                        </div>
+                        <div class="info-value"
+                            style="font-size:10px; color:#333; border-bottom:1px solid #ccc;  flex-grow:1;">
+                            House #12, Street 3, Dhilyar, Pakistan</div>
+                    </div>
+                </div>
+                <div class="qr-placeholder"
+                    style="width:65px; height:65px; display:flex; justify-content:center; align-items:center; background-color:#fff; border:1px solid #ccc; margin-right:15px;">
+                    <div id="qrCode"></div>
+                </div>
+            </div>
+
+            <!-- School Rules -->
+            <div class="info-row" style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="flex-grow:1;">
+                    <div class="info-label"
+                        style="font-size:10px; font-weight:bold; color:navy; text-transform:uppercase;">School Rules:
+                    </div>
+                </div>
+                <div style="flex-shrink:0; font-size:8px; color:red; font-weight:bold; align-self:center;">
+                    Students Must Carry Their ID Cards at All Times in School
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-strip"></div>
+    </div>
+
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const studentData = { name: "Noor Muhammad Hingorjo", studentId: "2022-ENG-423-0012-005" };
+        const qrText = JSON.stringify(studentData);
+        const qrCode = new QRCode(document.getElementById("qrCode"), {
+            text: qrText,
+            width: 63,
+            height: 63,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    </script>
+
+</body>
+
+</html>

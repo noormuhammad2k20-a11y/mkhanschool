@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Leaving Certificate</title>
+<style>
+body {
+    font-family: 'Georgia', serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.certificate {
+    width: 880px;
+    max-width: 100%;
+    margin: 20px auto;
+    background: #fff;
+    padding: 40px 30px 60px 30px; 
+    border: 6px solid #1f3d7a;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    box-sizing: border-box;
+    position: relative;
+    min-height: 1050px; /* single A4 page */
+}
+
+/* Watermark */
+.watermark-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Header */
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+.header img {
+    width: 100px;
+    height: auto;
+    margin-bottom: 5px;
+}
+.header-text h1 {
+    font-size: 32px;
+    color: #1f3d7a;
+    margin: 0;
+    letter-spacing: 1px;
+    text-align: center;
+}
+.header-text h2 {
+    font-size: 20px;
+    color: #34495e;
+    font-weight: normal;
+    margin: 5px 0 0 0;
+    text-align: center;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 20px;
+    color: #1f3d7a;
+    border-bottom: 2px solid #1f3d7a;
+    background: rgba(31,61,122,0.05);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+/* Table */
+.details table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+.details td {
+    padding: 8px 10px;
+    vertical-align: top;
+    border-bottom: 1px dotted #ccc;
+}
+.details label {
+    font-weight: bold;
+    color: #1f3d7a;
+    width: 180px;
+    display: inline-block;
+}
+.details span {
+    color: #2c3e50;
+}
+
+/* Signatures */
+.signatures {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+}
+.sign-box {
+    text-align: center;
+    position: relative;
+}
+.sign-box .line {
+    border-top: 2px solid #1f3d7a;
+    margin-bottom: 6px;
+    width: 180px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 4px;
+}
+.stamp-square {
+    width: 120px;
+    height: 120px;
+    border: 3px dashed #1f3d7a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #1f3d7a;
+    background: rgba(31, 61, 122, 0.05);
+}
+
+/* Print setup */
+@page {
+    size: A4;
+    margin: 10mm;
+}
+@media print {
+    body { background: #fff; padding: 0; }
+    .certificate { box-shadow: none; border-width: 4px; padding: 30px 20px; width: auto; min-height: auto; }
+    .details td { border-bottom: 1px solid #333; }
+    .stamp-square { opacity: 0.5; }
+}
+</style>
+</head>
+<body>
+
+<div class="certificate">
+    <!-- Watermark -->
+    <img src="assets/images/1logo.png" alt="Watermark" class="watermark-img">
+
+    <!-- Header -->
+    <div class="header">
+        <img src="assets/images/2logo.png" alt="School Logo">
+        <div class="header-text">
+            <h1>Government Boys Higher Secondary School Dhilyar</h1>
+            <h2>School Leaving Certificate</h2>
+        </div>
+    </div>
+
+    <!-- Details -->
+    <div class="details">
+        <div class="section-title">Student Details</div>
+        <table>
+            <tr>
+                <td><label>Certificate No:</label><span>045</span></td>
+                <td><label>Issue Date:</label><span>23-09-2025</span></td>
+            </tr>
+            <tr>
+                <td><label>GR No:</label><span>2021</span></td>
+                <td><label>Student Name:</label><span>Zara Ahmed</span></td>
+            </tr>
+            <tr>
+                <td><label>Father Name:</label><span>Ahmed Ali</span></td>
+                <td><label>Caste:</label><span>Khan</span></td>
+            </tr>
+            <tr>
+                <td><label>Religion:</label><span>Islam</span></td>
+                <td><label>Place of Birth:</label><span>Karachi</span></td>
+            </tr>
+            <tr>
+                <td><label>Date of Birth:</label><span>12-06-2010</span></td>
+                <td><label>Last School Attended:</label><span>Bright Future Primary</span></td>
+            </tr>
+        </table>
+
+        <div class="section-title">Admission Details</div>
+        <table>
+            <tr>
+                <td><label>Date of Admission:</label><span>01-02-2016</span></td>
+                <td><label>Class Admitted:</label><span>1-B</span></td>
+            </tr>
+            <tr>
+                <td><label>Current Class:</label><span>8-A</span></td>
+                <td><label>Since When:</label><span>2016</span></td>
+            </tr>
+        </table>
+
+        <div class="section-title">Leaving Details</div>
+        <table>
+            <tr>
+                <td><label>Date of School Leaving:</label><span>15-07-2025</span></td>
+                <td><label>Progress:</label><span>Excellent</span></td>
+            </tr>
+            <tr>
+                <td><label>Reason of Leaving:</label><span>Relocation</span></td>
+                <td><label>Remarks:</label><span>Outstanding performance in academics and extracurriculars</span></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Signatures -->
+    <div class="signatures">
+        <div class="sign-box">
+            <div class="line"></div>
+            <label>Class Teacher</label>
+        </div>
+        <div class="sign-box">
+            <div class="line"></div>
+            <label>Headmaster</label>
+        </div>
+        <div class="sign-box">
+            <div class="stamp-square">Official Stamp</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
